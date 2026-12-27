@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>블럭 피하기 왕</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👑</text></svg>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Jua&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="tags"></div>
+
+<div id="hud" hidden>
+  <div id="info"><b id="round"></b><span id="time"></span></div>
+  <div id="call"><img id="icon" alt=""><div><strong id="cname"></strong><div id="fuse"><i></i></div></div></div>
+  <div id="chips"></div>
+</div>
+<div id="big" aria-live="polite"></div>
+<div id="load">블럭을 쌓는 중…</div>
+
+<section id="title" hidden>
+  <h1 aria-label="블럭 피하기 왕"></h1>
+  <p>화면에 나온 블럭 위로 달려가요. 나머지 블럭은 전부 떨어져요!</p>
+  <div class="modes">
+    <button data-n="1"><b>1명</b><span>오래 버티기</span></button>
+    <button data-n="2" class="main"><b>2명</b><span>마지막 한 명이 왕</span></button>
+    <button data-n="3"><b>3명</b><span>마지막 한 명이 왕</span></button>
+  </div>
+  <div id="keys"></div>
+</section>
+
+<section id="pause" class="sheet" hidden>
+  <h2>잠깐 멈춤</h2>
+  <button class="main" data-act="resume">계속하기</button>
+  <button data-act="again">처음부터 다시</button>
+  <button data-act="home">첫 화면으로</button>
+  <button data-act="mute" class="mute">소리 끄기</button>
+</section>
+
+<section id="over" class="sheet" hidden>
+  <h2 id="ovT"></h2>
+  <p id="ovS"></p>
+  <button class="main" data-act="again">한 번 더</button>
+  <button data-act="home">첫 화면으로</button>
+</section>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
